@@ -128,34 +128,33 @@ var ativos = [
 // TROCA DE TELAS
 
 function abrirTela(numero) {
-    document.querySelectorAll(".tela").forEach(function(tela) {
+    var telas = document.querySelectorAll(".tela");
+    var botoes = document.querySelectorAll(".aba");
+
+    telas.forEach(function(tela) {
         tela.hidden = true;
     });
 
-    document.querySelectorAll(".aba").forEach(function(botao) {
-        botao.classList.remove("selecionada");
+    botoes.forEach(function(botao) {
+        var selecionado = botao.dataset.tela == numero;
+        botao.classList.toggle("selecionada", selecionado);
+        botao.setAttribute("aria-selected", selecionado ? "true" : "false");
     });
 
     var telaEscolhida = document.getElementById("tela" + numero);
-    var botaoEscolhido = document.querySelector('.aba[data-tela="' + numero + '"]');
+    if (!telaEscolhida) return;
 
-    if (telaEscolhida) {
-        telaEscolhida.hidden = false;
+    telaEscolhida.hidden = false;
+    telaEscolhida.setAttribute("role", "region");
+
+    var titulo = telaEscolhida.querySelector("h2");
+    if (titulo) {
+        titulo.setAttribute("tabindex", "-1");
+        titulo.focus();
     }
 
-    if (botaoEscolhido) {
-        botaoEscolhido.classList.add("selecionada");
-        atualizarEstadoAbas(botaoEscolhido);
-    }
-
-    if (telaEscolhida) {
-        telaEscolhida.setAttribute("role", "region");
-        telaEscolhida.setAttribute("aria-label", botaoEscolhido ? botaoEscolhido.textContent : "Tela da aplicação");
-        var tituloTela = telaEscolhida.querySelector("h2");
-        if (tituloTela) {
-            tituloTela.setAttribute("tabindex", "-1");
-            tituloTela.focus();
-        }
+    if (numero == 2) {
+        mostrarDetalhes(document.getElementById("trocarAtivo").value || "R-01");
     }
 }
 
@@ -508,15 +507,6 @@ document.getElementById("formComunicado").addEventListener("submit", function(ev
 
     alert("Comunicado publicado no mural!");
 });
-
-// ACESSIBILIDADE DA NAVEGAÇÃO
-function atualizarEstadoAbas(botaoSelecionado) {
-    document.querySelectorAll(".aba").forEach(function(botao) {
-        var ativo = botao === botaoSelecionado;
-        botao.classList.toggle("selecionada", ativo);
-        botao.setAttribute("aria-selected", ativo ? "true" : "false");
-    });
-}
 
 // ACESSIBILIDADE DOS PERFIS DE MODOS
 document.querySelectorAll(".modo").forEach(function(botao) {
