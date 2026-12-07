@@ -530,6 +530,22 @@ document.querySelectorAll(".modo").forEach(function(botao) {
     });
 });
 
+// AÇÕES DOS CARTÕES DE ATIVOS
+document.getElementById("gradeAtivos").addEventListener("click", function(event) {
+    var botaoDetalhe = event.target.closest("[data-detalhe]");
+    var botaoOS = event.target.closest("[data-os]");
+
+    if (botaoDetalhe) {
+        mostrarDetalhes(botaoDetalhe.dataset.detalhe);
+        abrirTela(2);
+    }
+
+    if (botaoOS) {
+        document.getElementById("osEquipamento").value = botaoOS.dataset.os;
+        abrirTela(3);
+    }
+});
+
 // INICIAR O SITE
 
 preencherEquipamentos();
