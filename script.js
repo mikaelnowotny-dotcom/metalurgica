@@ -1,5 +1,3 @@
-
-
 var ativos = [
     {
         codigo: "R-01",
@@ -147,10 +145,17 @@ function abrirTela(numero) {
 
     if (botaoEscolhido) {
         botaoEscolhido.classList.add("selecionada");
+        atualizarEstadoAbas(botaoEscolhido);
     }
 
-    if (numero == 2) {
-        mostrarDetalhes(document.getElementById("trocarAtivo").value || "R-01");
+    if (telaEscolhida) {
+        telaEscolhida.setAttribute("role", "region");
+        telaEscolhida.setAttribute("aria-label", botaoEscolhido ? botaoEscolhido.textContent : "Tela da aplicação");
+        var tituloTela = telaEscolhida.querySelector("h2");
+        if (tituloTela) {
+            tituloTela.setAttribute("tabindex", "-1");
+            tituloTela.focus();
+        }
     }
 }
 
@@ -247,7 +252,7 @@ document.querySelectorAll(".filtro-estado").forEach(function(botao) {
             item.classList.remove("selecionado");
         });
 
-        this.classList.add("selecionado");
+        this.classList.add("selecionada");
         mostrarAtivos();
     });
 });
@@ -260,7 +265,7 @@ document.getElementById("limparFiltros").addEventListener("click", function() {
         botao.classList.remove("selecionado");
     });
 
-    document.querySelector('.filtro-estado[data-estado=""]').classList.add("selecionado");
+    document.querySelector('.filtro-estado[data-estado=""]').classList.add("selecionada");
 
     mostrarAtivos();
 });
@@ -502,6 +507,27 @@ document.getElementById("formComunicado").addEventListener("submit", function(ev
     this.reset();
 
     alert("Comunicado publicado no mural!");
+});
+
+// ACESSIBILIDADE DA NAVEGAÇÃO
+function atualizarEstadoAbas(botaoSelecionado) {
+    document.querySelectorAll(".aba").forEach(function(botao) {
+        var ativo = botao === botaoSelecionado;
+        botao.classList.toggle("selecionada", ativo);
+        botao.setAttribute("aria-selected", ativo ? "true" : "false");
+    });
+}
+
+// ACESSIBILIDADE DOS PERFIS DE MODOS
+document.querySelectorAll(".modo").forEach(function(botao) {
+    botao.addEventListener("click", function() {
+        document.querySelectorAll(".modo").forEach(function(item) {
+            item.classList.remove("ativo");
+            item.setAttribute("aria-pressed", "false");
+        });
+        botao.classList.add("ativo");
+        botao.setAttribute("aria-pressed", "true");
+    });
 });
 
 // INICIAR O SITE
