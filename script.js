@@ -125,6 +125,11 @@ var ativos = [
     }
 ];
 
+// ============================================================
+// DADOS DOS EQUIPAMENTOS
+// ============================================================
+// Cada objeto dentro da lista representa um equipamento da fábrica.
+
 // TROCA DE TELAS
 
 function abrirTela(numero) {
@@ -251,7 +256,7 @@ document.querySelectorAll(".filtro-estado").forEach(function(botao) {
             item.classList.remove("selecionado");
         });
 
-        this.classList.add("selecionada");
+        this.classList.add("selecionado");
         mostrarAtivos();
     });
 });
@@ -264,7 +269,7 @@ document.getElementById("limparFiltros").addEventListener("click", function() {
         botao.classList.remove("selecionado");
     });
 
-    document.querySelector('.filtro-estado[data-estado=""]').classList.add("selecionada");
+    document.querySelector('.filtro-estado[data-estado=""]').classList.add("selecionado");
 
     mostrarAtivos();
 });

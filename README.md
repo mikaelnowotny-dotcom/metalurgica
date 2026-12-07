@@ -48,3 +48,28 @@ Não são necessárias instalação de dependências, compilação ou banco de d
 ## Tecnologias
 
 HTML5, CSS3 e JavaScript puro.
+
+## Explicação simples do projeto
+
+### Como o site funciona
+
+O projeto usa apenas HTML, CSS e JavaScript, por isso não precisa instalar bibliotecas ou frameworks.
+
+- `index.html` contém os textos, botões, campos e a estrutura das telas.
+- `metalurgica.css` define cores, tamanhos, espaços e adaptação para celular e computador.
+- `script.js` recebe as ações do usuário, como clicar em filtros, criar ordens e publicar comunicados.
+
+### Como começar a estudar o código
+
+1. Leia primeiro o `index.html` para localizar os elementos da página.
+2. Abra o `metalurgica.css` e procure pelas classes usadas no HTML.
+3. No `script.js`, comece pela função `abrirTela` e depois observe `mostrarAtivos`.
+4. Os formulários ficam próximos às funções que começam com `formOS` e `formComunicado`.
+
+### Dados de exemplo
+
+Os equipamentos e os primeiros registros são dados simulados escritos diretamente no JavaScript. Ordens, rascunhos e comunicados novos são guardados no `localStorage` do navegador.
+
+### Possível apresentação técnica
+
+"Este projeto é uma interface web criada com HTML5, CSS3 e JavaScript puro. O HTML organiza o conteúdo, o CSS controla o visual responsivo e o JavaScript realiza filtros, troca de telas e armazenamento no navegador. A interface utiliza textos e estados visuais para facilitar a compreensão e inclui recursos de navegação por teclado e acessibilidade."
