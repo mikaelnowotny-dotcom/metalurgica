@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metalúrgica Digital</title>
+    <link rel="stylesheet" href="metalurgica.css">
+</head>
+<body>
+
+<header>
+    <div class="topo">
+        <div class="marca">
+            <div class="logo">⚙</div>
+            <div>
+                <h2>METALÚRGICA DIGITAL <small>IHM v2.4</small></h2>
+                <p>Planta Industrial • Células Robotizadas & Estamparia</p>
+            </div>
+            <span class="online">● IoT Online</span>
+        </div>
+
+        <div class="modos">
+            <button class="modo ativo">Modo Técnico</button>
+            <button class="modo">Modo Engenheiro</button>
+            <span class="turno">Turno 02 • 20:44</span>
+        </div>
+    </div>
+
+    <nav>
+        <button class="aba selecionada" data-tela="1">1. Monitoramento</button>
+        <button class="aba" data-tela="2">2. Detalhe do Robô</button>
+        <button class="aba" data-tela="3">3. Ordem de Serviço</button>
+        <button class="aba" data-tela="4">4. Comunicados</button>
+    </nav>
+</header>
+
+<main>
+
+    <div class="aviso">
+        <div class="aviso-icone">🔧</div>
+        <div>
+            <strong>Visão: Técnico de Manutenção</strong>
+            <p>Alertas e informações da fábrica.</p>
+        </div>
+        <span class="restrito">Dados Restritos da Planta</span>
+    </div>
+
+    <!-- TELA 1 -->
+    <section class="tela" id="tela1">
+
+        <div class="titulo">
+            <h2>Monitoramento da Linha de Produção</h2>
+            <small>Dados atualizados pelos sensores IoT</small>
+        </div>
+
+        <div class="alerta">
+            <div class="alerta-icone">!</div>
+            <div class="alerta-texto">
+                <strong>AÇÃO IMEDIATA NECESSÁRIA</strong>
+                <h3>Robô KUKA KR-210 (R-01)</h3>
+                <p>Sobreaquecimento no transformador de solda.</p>
+            </div>
+            <button class="botao-claro" onclick="abrirTela(2)">Inspecionar</button>
+            <button class="botao-vermelho" onclick="abrirTela(3)">Abrir OS</button>
+        </div>
+
+        <div class="indicadores">
+            <div class="caixa indicador">
+                <span>OEE GLOBAL</span>
+                <h2>78.4%</h2>
+                <p>Eficiência dos equipamentos</p>
+            </div>
+            <div class="caixa indicador">
+                <span>ATIVOS EM OPERAÇÃO</span>
+                <h2 class="verde">2</h2>
+                <p>De 6 ativos</p>
+            </div>
+            <div class="caixa indicador">
+                <span>EM ATENÇÃO</span>
+                <h2 class="laranja">2</h2>
+                <p>Próximos da revisão</p>
+            </div>
+            <div class="caixa indicador">
+                <span>FALHAS CRÍTICAS</span>
+                <h2 class="vermelho">2</h2>
+                <p>Equipamentos com falha</p>
+            </div>
+        </div>
+
+        <div class="caixa filtros">
+            <div class="campo">
+                <label>BUSCAR ATIVO</label>
+                <input id="buscaAtivo" placeholder="Ex: R-01, KUKA...">
+            </div>
+
+            <div class="campo">
+                <label>SETOR</label>
+                <select id="filtroSetor">
+                    <option value="">Todos os Setores</option>
+                    <option value="Solda Ponto">Solda Ponto</option>
+                    <option value="Solda MIG">Solda MIG</option>
+                    <option value="Estamparia">Estamparia</option>
+                    <option value="Pintura">Pintura</option>
+                </select>
+            </div>
+
+            <button class="botao-claro" id="limparFiltros">Limpar Filtros</button>
+
+            <div class="estados">
+                <span>ESTADO:</span>
+                <button class="filtro-estado selecionado" data-estado="">Todos</button>
+                <button class="filtro-estado" data-estado="OK">Ok</button>
+                <button class="filtro-estado" data-estado="ATENÇÃO">Atenção</button>
+                <button class="filtro-estado" data-estado="FALHA">Falha</button>
+            </div>
+        </div>
+
+        <div class="grade-ativos" id="gradeAtivos"></div>
+    </section>
+
+    <!-- TELA 2 -->
+    <section class="tela" id="tela2" hidden>
+
+        <div class="caixa voltar">
+            <button class="botao-claro" onclick="abrirTela(1)">Voltar</button>
+            <div>
+                <label>TROCAR ATIVO:</label>
+                <select id="trocarAtivo"></select>
+            </div>
+        </div>
+
+        <div class="caixa equipamento">
+            <div class="equipamento-topo">
+                <div class="desenho">⚙</div>
+                <div class="equipamento-nome">
+                    <span id="detCodigo">R-01</span>
+                    <span id="detEstado" class="estado falha">FALHA</span>
+                    <h2 id="detNome">Robô KUKA KR-210</h2>
+                    <p id="detDescricao">Célula de solda da linha automotiva.</p>
+                </div>
+                <button class="botao-azul" onclick="abrirTela(3)">Abrir OS</button>
+            </div>
+
+            <div class="medidas">
+                <div class="medida">
+                    <span>TEMPERATURA</span>
+                    <h2 id="detTemperatura">94 °C</h2>
+                    <p>Limite: 80 °C</p>
+                </div>
+                <div class="medida">
+                    <span>CORRENTE</span>
+                    <h2 id="detCorrente">48.5 A</h2>
+                    <p>380V</p>
+                </div>
+                <div class="medida">
+                    <span>CICLOS</span>
+                    <h2 id="detCiclos">142.890</h2>
+                    <p>Revisão: 150k</p>
+                </div>
+                <div class="medida">
+                    <span>VIBRAÇÃO</span>
+                    <h2 id="detVibracao">4.2 mm/s</h2>
+                    <p>ISO 10816-3</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="duas-colunas">
+            <div class="caixa">
+                <h3>Especificações Técnicas</h3>
+                <table>
+                    <tr><th>PARÂMETRO</th><th>ESPECIFICAÇÃO</th></tr>
+                    <tr><td>Fabricante</td><td id="detFabricante">KUKA KR 210</td></tr>
+                    <tr><td>Carga Máxima</td><td id="detCarga">210 kg</td></tr>
+                    <tr><td>Controlador</td><td id="detControlador">KR C4</td></tr>
+                    <tr><td>Pinça de Solda</td><td id="detPinca">Servo-pinça MFDC</td></tr>
+                    <tr><td>Protocolo IoT</td><td>OPC-UA / MQTT</td></tr>
+                    <tr><td>Última Preventiva</td><td id="detPreventiva">12/10/2026</td></tr>
+                </table>
+            </div>
+
+            <div class="caixa">
+                <h3>Histórico de Alertas</h3>
+                <div id="historicoDetalhe"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TELA 3 -->
+    <section class="tela" id="tela3" hidden>
+
+        <div class="titulo">
+            <h2>Ordem de Serviço</h2>
+            <small>Registre uma ocorrência de manutenção.</small>
+        </div>
+
+        <div class="duas-colunas os-layout">
+            <div class="caixa">
+                <h3>Nova Ordem de Serviço</h3>
+                <p class="obrigatorio">* Campos obrigatórios</p>
+
+                <form id="formOS">
+                    <label>Equipamento *</label>
+                    <select id="osEquipamento" required>
+                        <option value="">Selecione...</option>
+                    </select>
+
+                    <div class="linha-form">
+                        <div>
+                            <label>Prioridade *</label>
+                            <select id="osPrioridade" required>
+                                <option value="">Selecione...</option>
+                                <option>Baixa</option>
+                                <option>Média</option>
+                                <option>Alta</option>
+                                <option>Crítica</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Solicitante *</label>
+                            <input id="osSolicitante" required placeholder="Nome">
+                        </div>
+                    </div>
+
+                    <div class="linha-form">
+                        <div>
+                            <label>E-mail *</label>
+                            <input id="osEmail" type="email" required placeholder="tecnico@empresa.com">
+                        </div>
+                        <div>
+                            <label>Telefone *</label>
+                            <input id="osTelefone" required placeholder="(49) 99988-7766">
+                        </div>
+                    </div>
+
+                    <label>Diagnóstico *</label>
+                    <textarea id="osDiagnostico" required minlength="15" placeholder="Descreva o problema..."></textarea>
+
+                    <div class="botoes-form">
+                        <button type="button" class="botao-claro" id="salvarRascunho">Salvar Rascunho</button>
+                        <button type="reset" class="botao-claro">Limpar</button>
+                        <button type="submit" class="botao-azul">Emitir OS</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="caixa">
+                <h3>Ordens de Serviço Ativas</h3>
+                <div id="listaOS"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TELA 4 -->
+    <section class="tela" id="tela4" hidden>
+
+        <div class="titulo">
+            <h2>Comunicados e Decisões</h2>
+            <small>Mural de informações da fábrica.</small>
+        </div>
+
+        <div class="duas-colunas">
+            <div class="caixa">
+                <h3>Novo Comunicado</h3>
+
+                <form id="formComunicado">
+                    <label>Título *</label>
+                    <input id="comTitulo" required placeholder="Digite o título">
+
+                    <div class="linha-form">
+                        <div>
+                            <label>Categoria</label>
+                            <select id="comCategoria">
+                                <option>Decisão de Engenharia</option>
+                                <option>Segurança / NR-12</option>
+                                <option>Passagem de Turno</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Responsável *</label>
+                            <input id="comResponsavel" required placeholder="Nome">
+                        </div>
+                    </div>
+
+                    <label>Instrução *</label>
+                    <textarea id="comTexto" required placeholder="Escreva o comunicado..."></textarea>
+
+                    <button class="botao-escuro" type="submit">Publicar Comunicado</button>
+                </form>
+            </div>
+
+            <div id="listaComunicados"></div>
+        </div>
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

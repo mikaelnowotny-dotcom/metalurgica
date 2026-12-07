@@ -1,0 +1,488 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    color: #26344d;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: #172642;
+    color: white;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 35px;
+}
+
+.marca h2 {
+    font-size: 20px;
+}
+
+.marca p {
+    color: #bdc8d9;
+    font-size: 13px;
+}
+
+.marca small {
+    color: #bdc8d9;
+    font-size: 13px;
+}
+
+.online {
+    color: #55d98a;
+}
+
+.modos {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.turno {
+    font-size: 12px;
+}
+
+button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modo {
+    background: transparent;
+    color: white;
+    border: 1px solid #71809a;
+}
+
+.modo.ativo {
+    background: #e58b32;
+}
+
+nav {
+    display: flex;
+    background: #203454;
+    flex-wrap: wrap;
+}
+
+.aba {
+    background: transparent;
+    color: white;
+    border-radius: 0;
+    padding: 15px;
+}
+
+.aba:hover {
+    background: #31517d;
+}
+
+.aba.selecionada {
+    background: #31517d;
+}
+
+/* CONTEÚDO */
+
+main {
+    padding: 25px;
+}
+
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 20px;
+    border: 1px solid #dce3ed;
+    border-left: 5px solid #e58b32;
+    border-radius: 7px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.aviso p {
+    color: #71809a;
+    margin-top: 5px;
+}
+
+.restrito {
+    margin-left: auto;
+    font-size: 12px;
+}
+
+.titulo {
+    margin-bottom: 20px;
+}
+
+.titulo small {
+    color: #71809a;
+}
+
+.alerta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff0ef;
+    border: 1px solid #e6a5a0;
+    border-radius: 7px;
+    padding: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.alerta-icone {
+    background: #d83c35;
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+.alerta-texto {
+    flex: 1;
+}
+
+.alerta-texto strong {
+    color: #c52f29;
+}
+
+/* BOTÕES */
+
+.botao-claro {
+    background: #e8edf5;
+    color: #26344d;
+}
+
+.botao-azul {
+    background: #2865c7;
+    color: white;
+}
+
+.botao-vermelho {
+    background: #d83c35;
+    color: white;
+}
+
+.botao-escuro {
+    background: #203454;
+    color: white;
+}
+
+.verde {
+    color: #269b5c;
+}
+
+.laranja {
+    color: #e58b32;
+}
+
+.vermelho {
+    color: #d83c35;
+}
+
+/* INDICADORES */
+
+.indicadores {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.indicador span {
+    font-size: 12px;
+    color: #68758b;
+}
+
+.indicador h2 {
+    margin: 10px 0;
+}
+
+/* ATIVOS */
+
+.grade-ativos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.grade-ativos div {
+    background: white;
+    padding: 18px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+}
+
+.grade-ativos article {
+    background: white;
+    padding: 18px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+}
+
+/* FILTROS */
+
+.filtros {
+    display: flex;
+    align-items: end;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.campo {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd4e1;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.estados {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.filtro-estado {
+    background: #e8edf5;
+    color: #26344d;
+}
+
+.filtro-estado.selecionado {
+    background: #2865c7;
+    color: white;
+}
+
+/* FORMULÁRIOS */
+
+.obrigatorio {
+    color: #d83c35;
+    font-size: 13px;
+}
+
+form label {
+    margin-top: 15px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.linha-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.botoes-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* DETALHES DO EQUIPAMENTO */
+
+.voltar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.voltar div {
+    width: 220px;
+}
+
+.equipamento {
+    margin-bottom: 20px;
+}
+
+.equipamento-topo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.equipamento-nome {
+    flex: 1;
+}
+
+.desenho {
+    font-size: 45px;
+}
+
+.estado {
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 5px;
+}
+
+.falha {
+    background: #ffe1df;
+    color: #c52f29;
+}
+
+/* MEDIDAS */
+
+.medidas {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 15px;
+}
+
+.medida {
+    background: #f1f4f9;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.medida span {
+    font-size: 12px;
+    color: #68758b;
+}
+
+.medida h2 {
+    margin: 10px 0;
+}
+
+/* DUAS COLUNAS */
+
+.duas-colunas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.duas-colunas h3 {
+    margin-bottom: 15px;
+}
+
+/* TABELAS */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+td, th {
+    padding: 12px;
+    border-bottom: 1px solid #dce3ed;
+    text-align: left;
+    font-size: 14px;
+}
+
+th {
+    background: #eef2f7;
+}
+
+/* LISTAS */
+
+#historicoDetalhe {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#listaOS {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#listaComunicados {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ESCONDER TELAS */
+
+.tela[hidden] {
+    display: none;
+}
+
+/* CELULAR */
+
+@media (max-width: 800px) {
+
+    .indicadores {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .medidas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .duas-colunas {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .grade-ativos {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+
+    main {
+        padding: 12px;
+    }
+
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .medidas {
+        grid-template-columns: 1fr;
+    }
+
+    .grade-ativos {
+        grid-template-columns: 1fr;
+    }
+
+    .duas-colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .linha-form {
+        grid-template-columns: 1fr;
+    }
+}
