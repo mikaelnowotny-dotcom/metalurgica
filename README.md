@@ -73,3 +73,10 @@ Os equipamentos e os primeiros registros são dados simulados escritos diretamen
 ### Possível apresentação técnica
 
 "Este projeto é uma interface web criada com HTML5, CSS3 e JavaScript puro. O HTML organiza o conteúdo, o CSS controla o visual responsivo e o JavaScript realiza filtros, troca de telas e armazenamento no navegador. A interface utiliza textos e estados visuais para facilitar a compreensão e inclui recursos de navegação por teclado e acessibilidade."
+
+## Estado atual da interface
+
+- Cabeçalho industrial azul-marinho sem caixas adicionais no título.
+- Painéis, cards e formulários organizados em layout responsivo.
+- Navegação entre monitoramento, detalhes, ordens de serviço e comunicados.
+- Dados demonstrativos e persistência local no navegador.
