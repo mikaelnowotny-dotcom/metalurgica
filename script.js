@@ -1,175 +1,24 @@
-var ativos = [
-    {
-        codigo: "R-01",
-        nome: "Robô Solda Ponto KUKA KR-210",
-        setor: "Solda Ponto",
-        estado: "FALHA",
-        temperatura: 94,
-        oee: "61.5%",
-        vibracao: "4.2",
-        corrente: "48.5 A",
-        ciclos: "142.890",
-        descricao: "Sobreaquecimento crítico no transformador de solda.",
-        fabricante: "KUKA Robotics KR 210 R2700",
-        carga: "210 kg / Alcance 2.700 mm",
-        controlador: "KR C4 Industrial Ethernet",
-        pinca: "Servo-pinça MFDC 1000Hz",
-        preventiva: "12/10/2026",
-        historico: [
-            ["FALHA", "Alarme E-402: Temperatura do transformador excedeu 90°C.", "Hoje, 19:42"],
-            ["ATENÇÃO", "Pré-alarme térmico: 82°C detectado durante pico de ciclo.", "Hoje, 18:15"],
-            ["OK", "Calibração de eletrodos concluída sem desvios.", "Ontem, 14:10"]
-        ]
-    },
-    {
-        codigo: "R-02",
-        nome: "Robô Solda MIG ABB IRB-2600",
-        setor: "Solda MIG",
-        estado: "ATENÇÃO",
-        temperatura: 76,
-        oee: "83%",
-        vibracao: "3.1",
-        corrente: "32.4 A",
-        ciclos: "98.450",
-        descricao: "Oscilação na vazão do gás de proteção e proximidade do limite térmico.",
-        fabricante: "ABB IRB-2600",
-        carga: "20 kg / Alcance 1.650 mm",
-        controlador: "IRC5",
-        pinca: "Tocha de solda MIG",
-        preventiva: "18/10/2026",
-        historico: [
-            ["ATENÇÃO", "Temperatura próxima do limite recomendado.", "Hoje, 18:30"],
-            ["OK", "Inspeção de rotina concluída.", "Ontem, 14:00"]
-        ]
-    },
-    {
-        codigo: "P-04",
-        nome: "Prensa Hidráulica Schuler 800T",
-        setor: "Estamparia",
-        estado: "FALHA",
-        temperatura: 88,
-        oee: "54%",
-        vibracao: "6.8",
-        corrente: "56.2 A",
-        ciclos: "85.200",
-        descricao: "Queda abrupta de pressão no circuito hidráulico.",
-        fabricante: "Schuler 800T",
-        carga: "800 toneladas",
-        controlador: "CLP Industrial",
-        pinca: "Sistema hidráulico",
-        preventiva: "10/10/2026",
-        historico: [
-            ["FALHA", "Pressão hidráulica abaixo do limite.", "Hoje, 19:35"],
-            ["ATENÇÃO", "Vibração acima do padrão.", "Hoje, 17:20"]
-        ]
-    },
-    {
-        codigo: "R-05",
-        nome: "Robô Solda Ponto FANUC R-2000iC",
-        setor: "Solda Ponto",
-        estado: "OK",
-        temperatura: 58,
-        oee: "94.8%",
-        vibracao: "1.4",
-        corrente: "28.5 A",
-        ciclos: "125.000",
-        descricao: "Operando dentro dos parâmetros ideais.",
-        fabricante: "FANUC R-2000iC",
-        carga: "210 kg",
-        controlador: "R-30iB",
-        pinca: "Servo-pinça industrial",
-        preventiva: "20/10/2026",
-        historico: [
-            ["OK", "Equipamento operando normalmente.", "Hoje, 19:00"]
-        ]
-    },
-    {
-        codigo: "PT-02",
-        nome: "Cabine Pintura Eletrostática Dürr",
-        setor: "Pintura",
-        estado: "OK",
-        temperatura: 26,
-        oee: "91.5%",
-        vibracao: "0.9",
-        corrente: "18.2 A",
-        ciclos: "75.300",
-        descricao: "Pressão positiva de cabine e exaustão estabilizadas.",
-        fabricante: "Dürr Industrial",
-        carga: "Sistema de pintura",
-        controlador: "CLP Industrial",
-        pinca: "Pistola eletrostática",
-        preventiva: "22/10/2026",
-        historico: [
-            ["OK", "Sistema de pintura operando normalmente.", "Hoje, 18:50"]
-        ]
-    },
-    {
-        codigo: "R-08",
-        nome: "Robô Solda MIG Yaskawa Motoman",
-        setor: "Solda MIG",
-        estado: "ATENÇÃO",
-        temperatura: 71,
-        oee: "85.4%",
-        vibracao: "2.7",
-        corrente: "31.8 A",
-        ciclos: "110.400",
-        descricao: "Contador atingiu 98,6% da vida útil preventiva do redutor do eixo 3.",
-        fabricante: "Yaskawa Motoman",
-        carga: "20 kg",
-        controlador: "YRC1000",
-        pinca: "Tocha MIG",
-        preventiva: "15/10/2026",
-        historico: [
-            ["ATENÇÃO", "Redutor próximo da manutenção preventiva.", "Hoje, 18:00"]
-        ]
-    }
+var ativos=[
+{codigo:"R-01",nome:"Robô Solda Ponto KUKA KR-210",setor:"Solda Ponto",estado:"FALHA",temperatura:94,oee:"61.5%",vibracao:"4.2",corrente:"48.5 A",ciclos:"142.890",descricao:"Sobreaquecimento crítico no transformador de solda.",fabricante:"KUKA KR 210 R2700",carga:"210 kg / 2.700 mm",controlador:"KR C4",pinca:"Servo-pinça MFDC",preventiva:"12/10/2026",historico:[["FALHA","Transformador excedeu 90°C","Hoje 19:42"],["ATENÇÃO","Pré-alarme térmico de 82°C","Hoje 18:15"]]} ,
+{codigo:"R-02",nome:"Robô Solda MIG ABB IRB-2600",setor:"Solda MIG",estado:"ATENÇÃO",temperatura:76,oee:"83%",vibracao:"3.1",corrente:"32.4 A",ciclos:"98.450",descricao:"Oscilação na vazão do gás de proteção.",fabricante:"ABB IRB-2600",carga:"20 kg / 1.650 mm",controlador:"IRC5",pinca:"Tocha MIG",preventiva:"18/10/2026",historico:[["ATENÇÃO","Temperatura próxima do limite","Hoje 18:30"]]} ,
+{codigo:"P-04",nome:"Prensa Hidráulica Schuler 800T",setor:"Estamparia",estado:"FALHA",temperatura:88,oee:"54%",vibracao:"6.8",corrente:"56.2 A",ciclos:"85.200",descricao:"Queda de pressão no circuito hidráulico.",fabricante:"Schuler 800T",carga:"800 toneladas",controlador:"CLP Industrial",pinca:"Sistema hidráulico",preventiva:"10/10/2026",historico:[["FALHA","Pressão abaixo do limite","Hoje 19:35"]]} ,
+{codigo:"R-05",nome:"Robô Solda Ponto FANUC R-2000iC",setor:"Solda Ponto",estado:"OK",temperatura:58,oee:"94.8%",vibracao:"1.4",corrente:"28.5 A",ciclos:"125.000",descricao:"Operando dentro dos parâmetros ideais.",fabricante:"FANUC R-2000iC",carga:"210 kg",controlador:"R-30iB",pinca:"Servo-pinça industrial",preventiva:"20/10/2026",historico:[["OK","Operação normal","Hoje 19:00"]]} ,
+{codigo:"PT-02",nome:"Cabine Pintura Eletrostática Dürr",setor:"Pintura",estado:"OK",temperatura:26,oee:"91.5%",vibracao:"0.9",corrente:"18.2 A",ciclos:"75.300",descricao:"Cabine e exaustão estabilizadas.",fabricante:"Dürr Industrial",carga:"Sistema de pintura",controlador:"CLP Industrial",pinca:"Pistola eletrostática",preventiva:"22/10/2026",historico:[["OK","Operação normal","Hoje 18:50"]]} ,
+{codigo:"R-08",nome:"Robô Solda MIG Yaskawa Motoman",setor:"Solda MIG",estado:"ATENÇÃO",temperatura:71,oee:"85.4%",vibracao:"2.7",corrente:"31.8 A",ciclos:"110.400",descricao:"Redutor próximo da manutenção preventiva.",fabricante:"Yaskawa Motoman",carga:"20 kg",controlador:"YRC1000",pinca:"Tocha MIG",preventiva:"15/10/2026",historico:[["ATENÇÃO","Vida útil próxima do limite","Hoje 18:00"]]}
 ];
 
-// ============================================================
-// DADOS DOS EQUIPAMENTOS
-// ============================================================
-// Cada objeto dentro da lista representa um equipamento da fábrica.
-
-// TROCA DE TELAS
-
-function abrirTela(numero) {
-    var telas = document.querySelectorAll(".tela");
-    var botoes = document.querySelectorAll(".aba");
-
-    telas.forEach(function(tela) {
-        tela.hidden = true;
-    });
-
-    botoes.forEach(function(botao) {
-        var selecionado = botao.dataset.tela == numero;
-        botao.classList.toggle("selecionada", selecionado);
-        botao.setAttribute("aria-selected", selecionado ? "true" : "false");
-    });
-
-    var telaEscolhida = document.getElementById("tela" + numero);
-    if (!telaEscolhida) return;
-
-    telaEscolhida.hidden = false;
-    telaEscolhida.setAttribute("role", "region");
-
-    var titulo = telaEscolhida.querySelector("h2");
-    if (titulo) {
-        titulo.setAttribute("tabindex", "-1");
-        titulo.focus();
-    }
-
-    if (numero == 2) {
-        mostrarDetalhes(document.getElementById("trocarAtivo").value || "R-01");
-    }
+function abrirTela(numero){
+ document.querySelectorAll(".tela").forEach(t=>t.hidden=true);
+ document.querySelectorAll(".aba").forEach(b=>{
+  let ativo=b.dataset.tela==numero;
+  b.classList.toggle("selecionada",ativo);
+  b.setAttribute("aria-selected",ativo);
+ });
+ let tela=document.getElementById("tela"+numero); if(!tela)return;
+ tela.hidden=false;tela.setAttribute("role","region");
+ if(numero==2)mostrarDetalhes(document.getElementById("trocarAtivo").value||"R-01");
 }
-
-// LIGA OS QUATRO BOTÕES DO MENU
-
-document.querySelectorAll(".aba").forEach(function(botao) {
-    botao.addEventListener("click", function() {
-        abrirTela(this.dataset.tela);
-    });
-});
+document.querySelectorAll(".aba").forEach(b=>b.addEventListener("click",()=>abrirTela(b.dataset.tela)));
 
 // MOSTRA OS EQUIPAMENTOS
 
@@ -245,7 +94,7 @@ function proteger(texto) {
     });
 }
 
-// FILTROS
+
 
 document.getElementById("buscaAtivo").addEventListener("input", mostrarAtivos);
 document.getElementById("filtroSetor").addEventListener("change", mostrarAtivos);
@@ -255,7 +104,6 @@ document.querySelectorAll(".filtro-estado").forEach(function(botao) {
         document.querySelectorAll(".filtro-estado").forEach(function(item) {
             item.classList.remove("selecionado");
         });
-
         this.classList.add("selecionado");
         mostrarAtivos();
     });
@@ -264,17 +112,14 @@ document.querySelectorAll(".filtro-estado").forEach(function(botao) {
 document.getElementById("limparFiltros").addEventListener("click", function() {
     document.getElementById("buscaAtivo").value = "";
     document.getElementById("filtroSetor").value = "";
-
     document.querySelectorAll(".filtro-estado").forEach(function(botao) {
         botao.classList.remove("selecionado");
     });
-
     document.querySelector('.filtro-estado[data-estado=""]').classList.add("selecionado");
-
     mostrarAtivos();
 });
 
-// ABRIR DETALHES DO EQUIPAMENTO
+
 
 function mostrarDetalhes(codigo) {
     var ativo = ativos.find(function(item) {
@@ -323,7 +168,7 @@ document.getElementById("trocarAtivo").addEventListener("change", function() {
     mostrarDetalhes(this.value);
 });
 
-// PREENCHE AS LISTAS DE EQUIPAMENTOS
+
 
 function preencherEquipamentos() {
     var seletores = [
@@ -341,7 +186,7 @@ function preencherEquipamentos() {
     });
 }
 
-// ORDENS DE SERVIÇO
+
 
 var ordens = JSON.parse(localStorage.getItem("ordensMetalurgica")) || [
     {
@@ -421,7 +266,7 @@ document.getElementById("formOS").addEventListener("submit", function(event) {
     alert("Ordem de Serviço emitida com sucesso!");
 });
 
-// SALVAR RASCUNHO
+
 
 document.getElementById("salvarRascunho").addEventListener("click", function() {
     var rascunho = {
@@ -450,7 +295,6 @@ function carregarRascunho() {
     document.getElementById("osDiagnostico").value = rascunho.diagnostico || "";
 }
 
-// COMUNICADOS
 
 var comunicados = JSON.parse(localStorage.getItem("comunicadosMetalurgica")) || [
     {
@@ -525,7 +369,6 @@ document.querySelectorAll(".modo").forEach(function(botao) {
     });
 });
 
-// AÇÕES DOS CARTÕES DE ATIVOS
 document.getElementById("gradeAtivos").addEventListener("click", function(event) {
     var botaoDetalhe = event.target.closest("[data-detalhe]");
     var botaoOS = event.target.closest("[data-os]");
@@ -541,7 +384,7 @@ document.getElementById("gradeAtivos").addEventListener("click", function(event)
     }
 });
 
-// INICIAR O SITE
+
 
 preencherEquipamentos();
 mostrarAtivos();
